@@ -16,7 +16,7 @@ When a pass sounds right, you keep it in a slot and bring it back later, by mous
 - Regions set by double-click, snapped to a beat grid (Shift for free placement), or suggested at transients (**AUTO**)
 - One rule per Loop-1 region: per Loop-2 region a **weight** (probability), **GATE** or **ONE** (one-shot),
   **REV** (play backwards) and a **MIX** between the two loops; the rest of 100 % is silence
-- Four effect inserts on Loop 2: **Bitcrush**, **Filter**, **Flanger**, **Reverb**, switched on or off per Loop-2 region
+- Five effect inserts on Loop 2: **Bitcrush**, **Filter**, **Flanger**, **Delay** (with reverse) and **Reverb**, in an order you choose, switched on or off per Loop-2 region
 - **Autoplay** (follows the host transport) or **MIDI** mode (a held note starts and stops both loops on the next bar)
 - **Pass slots:** keep the last finished pass in one of 8 slots, repeat a slot or chain all of them, learn MIDI notes for them
 - Presets in banks (a folder with `bank.json` and the samples), export and import as zip

@@ -7,7 +7,7 @@ This page explains each area of the plugin window. The details of each area are 
 
 From top to bottom the window has:
 
-1. the **top bar** (presets, cycle length, play mode, tempo),
+1. the **top bar** (presets, cycle length, CPU load, play mode, tempo),
 2. the **Loop 1** lane and the **Loop 2** lane, each with a header row; under Loop 2 the narrow **insert strip**,
 3. the **rule panel** (left) and the **effects panel** (right),
 4. the **pad bar** along the bottom edge.
@@ -26,6 +26,7 @@ The look is a flat control panel in a monospace font with upper-case labels; val
 | **SAVE AS** | Saves under a new name. |
 | **⋯** | Bank menu: *New bank…*, *Export bank…*, *Import bank…*, *Open presets folder*. |
 | **Cycle: n Bars** | Combined length of both loops (least common multiple of their bars). Hidden when the window is too narrow. |
+| **CPU n %** | Share of the real-time budget of an audio block that the plugin uses (smoothed). Turns amber from 50 % and red-orange from 80 %. Hidden when the window is too narrow. |
 | **Autoplay** / **MIDI** | Play mode, click to switch. See [[Autoplay and MIDI Mode]]. |
 | **BPM** | Host tempo as the plugin last received it; `--` while it has none. |
 
@@ -67,13 +68,14 @@ See [[Loops and Regions]].
 
 ## Insert strip
 
-Under the Loop-2 lane, each Loop-2 region has four small markers, one per effect insert (Bitcrush, Filter,
-Flanger, Reverb): filled = on, outline = off. Click a marker to switch it. See [[Effects]].
+Under the Loop-2 lane, each Loop-2 region has five small markers, one per effect insert, in chain order (Bitcrush, Filter,
+Flanger, Delay, Reverb by default): filled = on, outline = off. Click a marker to switch it. See [[Effects]].
 
 ## Rule panel and effects panel
 
 The rule panel shows *Rules for Loop 1 – <region>* with one row per Loop-2 region. See [[Rules]].
-The effects panel has the four modules BITCRUSH, FILTER, FLANGER and REVERB. See [[Effects]].
+The effects panel has an effect list on the left (all five effects, drag to reorder, quick on/off per region) and the
+settings of the selected effect on the right. See [[Effects]].
 
 ## Pad bar
 

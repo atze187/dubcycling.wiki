@@ -72,7 +72,7 @@ Every subfolder of `Documents/Dubcycling/Presets` that contains a `bank.json` is
 |---|---|
 | Both loops: file (relative path), content hash, bars, region boundaries, region names | Play mode (Autoplay / MIDI) |
 | Rules: weight, GATE/ONE, REV and MIX of every mapping | Learned MIDI notes of the pass slots |
-| Effect settings and per-region switches | |
+| Effect settings, effect order and per-region switches | |
 | The 8 pass slots | |
 
 ## Bank format versions
@@ -86,6 +86,7 @@ Every subfolder of `Documents/Dubcycling/Presets` that contains a `bank.json` is
 | 3 | MIX per mapping |
 | 4 | Pass slots |
 | 5 | REV per mapping |
+| 6 | Effect order (Delay and Flanger Manual settings ride along) |
 
 The plugin reads every version up to its own. Saving a preset into an existing bank rewrites the whole `bank.json`
 in the current version. **Older plugin versions refuse banks with a newer version** (they report it as too new and

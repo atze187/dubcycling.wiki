@@ -1,44 +1,59 @@
 # Effects
 
-Loop 2 runs through four effect inserts, always in this order:
+Loop 2 runs through five effect inserts: Bitcrush, Filter, Flanger, Delay and Reverb. **You choose their order**; the
+default is the one shown here:
 
 ```
- Loop 2 ──► Bitcrush ──► Filter ──► Flanger ──► Reverb ──┐
-                                                          ├──► out
- Loop 1 (dry) ────────────────────────────────────────────┘
+ Loop 2 ──► Bitcrush ──► Filter ──► Flanger ──► Delay ──► Reverb ──┐
+                                                                    ├──► out
+ Loop 1 (dry) ──────────────────────────────────────────────────────┘
 ```
 
 Each insert exists once and has **one set of settings**, shared by all Loop-2 regions. What differs per region is
-only **whether an insert is on**. So you can, for example, send only region C through filter and reverb while the
+only **whether an insert is on**. So you can, for example, send only region C through delay and reverb while the
 other regions stay dry. Effects apply to Loop 2 only; Loop 1 is always dry.
 
-![The effects panel with the BITCRUSH, FILTER, FLANGER and REVERB modules and the insert strip under the Loop-2 lane](images/effects.png)
+![The effects panel: effect list on the left, edit view of the selected effect on the right](images/effects.png)
+
+## The FX panel
+
+The panel has two parts:
+
+- **Effect list (left):** one row per effect, always all five, in chain order. Each row has a **drag handle**, the
+  effect's **colour**, its **name** and a **quick switch** on the right that turns the effect on or off for the
+  selected region (it reads *no region* and is disabled while no Loop-2 region is selected).
+- **Edit view (right):** the settings of the effect selected in the list. Click a row to select it.
+
+Drag a slider sideways; a double-click resets it to its default. The settings are not host parameters, so they
+cannot be automated (see [[Host Integration]]).
+
+## Reordering
+
+Drag a row by its handle (or its body) up or down to change the order. The order is **global**: it is the same for
+all regions and is saved with each preset and with the project. The effect strip under the Loop-2 lane follows the
+same order.
+
+If you reorder while effects are sounding, they are muted for about 50 ms so that the change does not click.
 
 ## Switching inserts per region
 
-There are two places to switch, and both do the same:
-
-- **Insert strip** under the Loop-2 lane: each Loop-2 region has four markers (Bitcrush, Filter, Flanger, Reverb,
-  in that order and in the module colours): filled = on, outline = off. Click a marker to switch it; this also
-  selects the region. A region too narrow for four markers shows one combined marker; switch it in the panel.
-- **Effects panel:** select a region in the Loop-2 lane; each module's switch shows **Region <name>** and switches
-  the insert for that region. Without a selected region it reads *no region* and is disabled.
+- **Insert strip** under the Loop-2 lane: each Loop-2 region has five markers in chain order and in the effect
+  colours: filled = on, outline = off. Click a marker to switch it; this also selects the region. A region too
+  narrow for five markers shows one combined marker; switch it in the panel.
+- **Effect list:** the quick switch of each row, for the selected region.
 
 Toggling a switch of the region that sounds is heard immediately. New regions start with all inserts off.
 
 ## Behaviour
 
 - The switches follow the Loop-2 region that started last. A drawn silence switches all inserts off.
-- **Reverb and Flanger ring out:** when a region ends, a region without them starts or the host stops, their input
-  fades out but their tail keeps sounding.
+- **Reverb, Flanger and Delay ring out:** when a region ends, a region without them starts or the host stops, their
+  input fades out but their tail keeps sounding.
 - **Bitcrush and Filter** have no tail: switching them crossfades between the dry and the processed signal.
 - An insert that is off passes the signal unchanged.
 - Right-click audition of a Loop-2 region runs through that region's inserts.
 
 ## Parameters
-
-Drag a slider sideways; a double-click resets it to its default. The settings are not host parameters, so they
-cannot be automated (see [[Host Integration]]).
 
 ### BITCRUSH
 
@@ -62,10 +77,34 @@ At **1 bit** there are three levels (−1, 0, +1): material peaking below half s
 
 | Label | Range | Default | Notes |
 |---|---|---|---|
-| Rate | 0.05 – 5 Hz | 0.30 Hz | Free-running, no tempo sync. |
+| Rate | 0 – 5 Hz | 0.30 Hz | Free-running, no tempo sync. **0 stops the sweep** (standing flanger). |
 | Depth | 0 – 100 % | 50 % | |
 | Feedback | −90 – +90 % | 40 % | Negative values invert the feedback. |
 | Mix | 0 – 100 % | 50 % | |
+| Manual | 0 – 100 % | 50 % | Position of the sweep while Rate is 0. |
+
+At **Rate 0** the flanger stands still at the position set by **Manual** (a fixed comb filter; moving Manual
+shifts it). At Rate above 0 Manual has no effect. In standing mode both channels use the same position, so there is
+**no stereo offset**; in sweeping mode the right channel runs a quarter cycle ahead for stereo width. Switching
+between the two modes crossfades in about 10 ms.
+
+### DELAY
+
+| Label | Range | Default | Notes |
+|---|---|---|---|
+| Time | 1/32 – 2 bars | 1/8 | Note values, synced to the host tempo (see below). |
+| Feedback | 0 – 90 % | 40 % | |
+| Mix | 0 – 100 % | 30 % | |
+| Reverse | off / on | off | The echoes play backwards. |
+
+**Time** steps through 15 note values: 1/32, 1/16 triplet, 1/16, 1/8 triplet, 1/16 dotted, 1/8, 1/4 triplet, 1/8
+dotted, 1/4, 1/2 triplet, 1/4 dotted, 1/2, 1/2 dotted, 1 bar, 2 bars. Bars follow the host's time signature. The delay
+follows the host tempo; without one it uses the last known tempo (120 BPM before the host has sent any).
+
+**Reverse:** every repeat is played backwards; the dry signal is untouched. The reversed block is limited to about
+15 seconds, which is 2 bars of 4/4 below about 32 BPM; slower than that, the longest time settings are shortened.
+Switching Reverse on or off, and changing Time, crossfade without clicks. The delay's tail rings out after the
+region ends.
 
 ### REVERB
 
@@ -77,6 +116,13 @@ At **1 bit** there are three levels (−1, 0, +1): material peaking below half s
 
 ## Where effects are stored
 
-The settings and the per-region switches are saved with the project and in presets. Switches belong to Loop-2
-regions: they move with their regions when you add or remove boundaries, and they are deleted when you replace
-Loop 2 (the slider settings stay). A pass slot stores no effects; a replayed pass uses the current switches.
+The settings, the effect order and the per-region switches are saved with the project and in presets. Switches
+belong to Loop-2 regions: they move with their regions when you add or remove boundaries, and they are deleted when
+you replace Loop 2 (the slider settings stay). A pass slot stores no effects; a replayed pass uses the current
+switches.
+
+## Compatibility
+
+Banks are saved in **bank format 6**. Projects and banks from older plugin versions load: they get the default
+order and default Delay and Manual settings. Older plugin versions that re-save a newer project drop what they do not
+know: the effect order, Delay and Manual. They refuse banks saved in a newer bank format.

@@ -22,9 +22,9 @@
    Repeat for every Loop-1 region. A Loop-1 region without a rule never starts Loop 2. See [[Rules]].
 6. **Play.** Start the host transport. Loop 1 plays; at every Loop-1 region the draw picks a Loop-2 region,
    tinted green in the lane while it sounds.
-7. **Add effects.** Click a Loop-2 region and switch on **Region …** in the BITCRUSH, FILTER, FLANGER or REVERB
-   module, or click its marker in the strip under the Loop-2 lane. Tweak the sliders: they apply to every region
-   that uses that insert. See [[Effects]].
+7. **Add effects.** Click a Loop-2 region and switch on the effect you want in the effect list (right panel), or click its
+   marker in the strip under the Loop-2 lane. Click a row to edit it and tweak the sliders: they apply to every region
+   that uses that insert. Drag rows to change the order. See [[Effects]].
 8. **Keep good passes.** When a run of Loop 1 sounded good, click **SAVE** in the pad bar at the bottom: the last
    finished pass goes into the lowest free of 8 slots. Click a pad to repeat that pass, **PLAY** to chain all
    filled slots, **PLAY** again to go back to random playing. See [[Pass Slots]].

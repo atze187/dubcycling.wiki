@@ -25,7 +25,7 @@ Reports from other hosts are welcome.
   again every Loop-1 length. Place your arrangement accordingly.
 - **Time signature:** the numerator sets the number of grid lines per bar (4 without host information). Bar lines
   for MIDI mode starts and stops come from the host's position and time signature.
-- **Transport stop:** in Autoplay the plugin falls silent; Reverb and Flanger tails ring out.
+- **Transport stop:** in Autoplay the plugin falls silent; Reverb, Flanger and Delay tails ring out.
 - **Transport jump or host loop:** Loop 1 jumps with the host, Loop 2 ends, and a new draw is made for the
   Loop-1 region the jump lands in. For [[pass slots|Pass Slots]], a host loop should start on a Loop-1 cycle start (song position 0 plus a
   multiple of the Loop-1 length); otherwise no pass is ever complete.
