@@ -87,6 +87,7 @@ Every subfolder of `Documents/Dubcycling/Presets` that contains a `bank.json` is
 | 4 | Pass slots |
 | 5 | REV per mapping |
 | 6 | Effect order (Delay and Flanger Manual settings ride along) |
+| 7 | Filter types Notch, Peak, LP24 and the Filter LFO |
 
 The plugin reads every version up to its own. Saving a preset into an existing bank rewrites the whole `bank.json`
 in the current version. **Older plugin versions refuse banks with a newer version** (they report it as too new and

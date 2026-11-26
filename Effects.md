@@ -69,9 +69,25 @@ At **1 bit** there are three levels (−1, 0, +1): material peaking below half s
 
 | Label | Range | Default | Notes |
 |---|---|---|---|
-| Type | LP, HP, BP | LP | Low-pass, high-pass, band-pass (three buttons). |
+| Type | LP, HP, BP, NOTCH, PEAK, LP24 | LP | Six buttons, see below. |
 | Cutoff | 20 Hz – 20 kHz | 2.0 kHz | Logarithmic slider. |
 | Resonance | 0 – 100 % | 20 % | |
+| LFO Rate | 1/32 – 2 bars | 1/4 | Note values, synced to the host tempo. |
+| LFO Depth | 0 – 100 % | 0 % | 0 switches the LFO off. 100 % swings the cutoff ±2 octaves. |
+| LFO Shape | SINE, TRI, SAW, SQR | SINE | See below. |
+
+**Types:** LP (low-pass), HP (high-pass) and BP (band-pass) are the classic three. NOTCH removes a band around the
+cutoff. PEAK leaves the signal unchanged away from the cutoff and boosts the band around it (about +6 dB at the
+cutoff; resonance narrows it). LP24 is a low-pass with a steeper slope (24 dB per octave). Switching the type while
+sound is playing crossfades in about 5 ms, so it does not click.
+
+**LFO:** the cutoff is modulated in time with the host tempo, so the filter pumps with the music. Rate steps through
+the same 15 note values as the delay (1/32 up to 2 bars; bars follow the host's time signature). The phase follows
+the host position, so the sweep stays aligned with the bar grid and jumps along when the host relocates. Without a
+host tempo it uses the last known one (120 BPM before any). While no Loop-2 region sounds and the effect chain is
+idle, the LFO pauses. Shapes: **SINE** and **TRI** sweep smoothly, **SAW** falls from the top and jumps back up each
+cycle, **SQR** alternates between the highest and lowest cutoff (a hard chop). Every shape starts at its peak on the
+cycle start. The cutoff never leaves 20 Hz to just under Nyquist.
 
 ### FLANGER
 
@@ -123,6 +139,6 @@ switches.
 
 ## Compatibility
 
-Banks are saved in **bank format 6**. Projects and banks from older plugin versions load: they get the default
+Banks are saved in **bank format 7**. Projects and banks from older plugin versions load: they get the default
 order and default Delay and Manual settings. Older plugin versions that re-save a newer project drop what they do not
-know: the effect order, Delay and Manual. They refuse banks saved in a newer bank format.
+know: the effect order, Delay, Manual and the new filter types and LFO. They refuse banks saved in a newer bank format.
